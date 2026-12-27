@@ -1,0 +1,194 @@
+/* ================= 易背单词 · 手机版皮肤 ================= */
+html,body{height:100%;overflow:hidden;-webkit-text-size-adjust:100%}
+body{font-size:16px;background:#F1F2F6;overscroll-behavior:none}
+.app{display:block!important;grid-template-columns:none!important;height:100vh!important;height:100dvh!important}
+.winbar,.winbtns{display:none!important}
+.aipane{display:none!important}
+
+/* ---------- 底部标签栏（由左侧栏改造） ---------- */
+.sidebar{
+  position:fixed!important;left:0;right:0;bottom:0;top:auto;
+  width:auto!important;height:auto!important;display:block!important;
+  background:rgba(255,255,255,.94)!important;
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border-top:1px solid var(--hair);border-radius:0!important;
+  box-shadow:0 -10px 30px -20px rgba(15,25,45,.30);
+  padding:0!important;margin:0!important;z-index:70;overflow:visible!important;
+}
+.sidebar .brand,.sidebar .sidebook,.sidebar .sidefoot{display:none!important}
+.nav{
+  display:flex!important;flex-direction:row!important;align-items:stretch;gap:0!important;
+  padding:5px 4px calc(5px + env(safe-area-inset-bottom))!important;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+}
+.nav::-webkit-scrollbar{display:none}
+.nav button{
+  flex:1 1 0!important;min-width:0!important;height:auto!important;
+  display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;
+  gap:3px!important;padding:7px 2px 6px!important;border-radius:14px!important;
+  font-size:10.5px!important;font-weight:600;line-height:1.15;letter-spacing:.1px;
+  color:var(--label2)!important;background:none!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.nav button>span[data-ic],.nav button>span[data-ic] svg,.nav button svg{width:23px!important;height:23px!important;display:block}
+.nav button.on{color:var(--blue)!important;background:var(--blue-soft)!important}
+
+/* ---------- 主区 ---------- */
+.main{
+  height:100vh!important;height:100dvh!important;overflow-y:auto!important;overflow-x:hidden;
+  padding:0 0 calc(84px + env(safe-area-inset-bottom))!important;
+  -webkit-overflow-scrolling:touch;grid-column:auto!important;
+}
+.main::before{left:0!important;right:0!important}
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;flex-wrap:nowrap!important;
+  gap:7px!important;padding:calc(9px + env(safe-area-inset-top)) 15px 9px!important;
+  background:rgba(241,242,246,.92)!important;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--hair)!important;
+}
+.topbar .titlewrap{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;padding-right:96px}
+.topbar .titlewrap h2{font-size:22px!important;letter-spacing:-.3px;line-height:1.2;white-space:nowrap}
+.topbar .titlewrap p{
+  font-size:12px!important;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.topbar .tools{
+  flex:0 0 auto;display:flex!important;flex-wrap:nowrap!important;gap:7px;overflow-x:auto;scrollbar-width:none;
+  padding-bottom:1px;-webkit-overflow-scrolling:touch;
+}
+.topbar .tools::-webkit-scrollbar{display:none}
+.topbar .tools>*{flex:0 0 auto!important;height:33px!important;padding:0 12px!important;
+  border-radius:17px!important;font-size:12.5px!important;white-space:nowrap}
+.view{padding:12px 15px 18px!important}
+
+/* 词书胶囊（手机顶部，绝对定位在标题右上） */
+.mb-book{
+  position:absolute;right:14px;top:calc(11px + env(safe-area-inset-top));
+  display:flex;align-items:center;gap:4px;height:32px;padding:0 11px;
+  border:0;border-radius:16px;background:#fff;color:var(--label);font:600 12.5px var(--font);
+  box-shadow:0 1px 3px rgba(20,26,40,.12);cursor:pointer;z-index:2;
+}
+.mb-book svg{opacity:.45}
+
+/* ---------- 主页 ---------- */
+.home{display:block!important}
+.hcol{gap:14px!important}
+.bookcard{display:block!important;padding:18px 16px!important;gap:0!important}
+.bookcover{width:58px!important;height:78px!important;border-radius:13px!important}
+.bookmain{margin:0!important;padding:0!important}
+.bookmain h3{font-size:18px}
+.bookact{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0 0!important;width:100%}
+.bookact .btn{height:46px!important;font-size:15px}
+.plan{padding:16px!important}
+.plan .nums{gap:6px}
+.plan .acts{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+.bigbtn{width:100%!important;height:54px!important;font-size:15px;border-radius:16px!important}
+.previewgrid,.prevgrid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+.books{grid-template-columns:1fr!important}
+.bookchip{padding:14px!important}
+.aside{display:flex!important;flex-direction:column!important;gap:12px;margin-top:14px!important}
+.aside>*{flex:1 1 auto!important;min-width:0!important}
+.secthead{margin-top:4px}
+.card{padding:16px!important}
+
+/* ---------- 列表页通用 ---------- */
+.wordbar{display:block!important;margin-bottom:12px!important}
+.wordbar>div,.wordbar>a,.wordbar>span{width:auto!important}
+.seg{
+  display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:6px!important;
+  padding:4px!important;border-radius:12px!important;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 1 0!important;min-width:0!important;height:34px!important;padding:0 4px!important;border-radius:9px!important;font-size:13.5px!important;white-space:nowrap}
+.search{flex:1 1 auto!important;width:auto!important;margin-top:10px!important;display:block!important}
+.search svg{width:17px;height:17px}
+.search input{height:46px!important;font-size:16px!important;border-radius:13px!important;padding-left:38px!important}
+.wlall{height:40px!important;padding:0 14px!important;border-radius:13px!important;font-size:14px!important}
+.unitchips{
+  display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;
+  margin:12px -15px 14px!important;padding:2px 15px 6px!important;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.unitchips::-webkit-scrollbar{display:none}
+.unitchips button{flex:0 0 auto!important;height:36px!important;padding:0 14px!important;border-radius:18px!important;font-size:13.5px!important;white-space:nowrap;min-width:auto!important}
+.wordsecs{gap:22px!important}
+.wordgrid,.phgrid,.wordsecs .wordgrid{grid-template-columns:1fr!important;gap:10px!important}
+.wcard,.pcard{padding:15px 46px 14px 16px!important;border-radius:15px!important}
+.wcard .wname{font-size:20px}
+.count{font-size:12.5px!important;margin-top:10px}
+.kwdy{display:inline-flex!important;align-items:center;height:38px!important;padding:0 14px!important;border-radius:12px!important;font-size:13.5px!important;margin-top:10px!important}
+
+/* ---------- 我的 ---------- */
+.megrid{display:block!important}
+.megrid .aside{margin-top:14px!important}
+.profile{flex-wrap:wrap;padding:18px!important;gap:12px!important}
+.avatar{width:56px;height:56px;font-size:22px;border-radius:16px}
+.stats3{margin-left:auto;display:flex;gap:14px}
+.grow{min-height:52px!important;padding:12px 14px!important;font-size:15.5px!important}
+.group{border-radius:16px}
+
+/* ---------- 收藏 ---------- */
+.favhead{display:flex!important;flex-wrap:wrap;gap:10px;align-items:center}
+.favhead .search{flex:1 1 100%!important;margin:0!important}
+
+/* ---------- 课文 ---------- */
+.kwbar{display:flex!important;flex-wrap:wrap;gap:10px!important;padding:0!important}
+.kwh1{font-size:20px!important}
+.kwh2{font-size:12px!important;display:block;width:100%;margin:0!important}
+.kwwrap,.kwgrid{display:block!important;grid-template-columns:1fr!important}
+.kwcard,.kwunit>div{margin-bottom:10px}
+.kwcount{font-size:12.5px!important}
+.kreader{position:fixed!important;inset:0!important;z-index:76!important;border-radius:0!important;
+  padding-bottom:env(safe-area-inset-bottom)!important}
+.krh{padding:calc(10px + env(safe-area-inset-top)) 14px 8px!important}
+.krtitle h3{font-size:17px!important;max-width:58vw!important}
+
+/* ---------- 背单词全屏 ---------- */
+.study{align-items:stretch!important;justify-content:stretch!important}
+.study .panel{
+  width:100%!important;max-width:none!important;height:100%!important;border-radius:0!important;
+  padding:calc(10px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom))!important;
+  display:flex!important;flex-direction:column;box-shadow:none!important;
+}
+.study .stop{gap:8px}
+.study .scard{
+  flex:1 1 auto;min-height:0;display:flex!important;flex-direction:column;justify-content:flex-start!important;
+  gap:12px;border-radius:0!important;box-shadow:none!important;background:none!important;padding:0!important;
+  width:100%!important;max-width:none!important;
+}
+.study .wordbox{
+  flex:1 1 auto!important;display:flex!important;flex-direction:column;justify-content:center;
+  width:100%!important;max-width:none!important;padding:6px 0!important;
+}
+.study .bigword{font-size:38px!important;line-height:1.1}
+.study .bigph{font-size:18px!important;margin-top:6px}
+.study .reveal{margin-top:16px}
+.study .hint{font-size:13.5px!important}
+.study .spell{display:flex!important;gap:8px;width:100%!important;max-width:none!important;margin-top:6px}
+.study .spell input{flex:1 1 auto;height:54px!important;font-size:17px!important;border-radius:16px!important}
+.study .spell button{flex:0 0 auto;height:54px!important;padding:0 20px!important;border-radius:16px!important;font-size:15px!important}
+.study .sact{
+  display:grid!important;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px!important;width:100%!important;
+}
+.study .sact button{height:58px!important;font-size:18px!important;border-radius:20px!important;width:100%!important}
+.study .kbd,.study .sprogress+.stop .k{display:none!important}
+
+/* ---------- 完成 / 详情 / 弹层 ---------- */
+.done .panel,.sheet .panel,.modal .panel{
+  width:100%!important;max-width:none!important;border-radius:20px 20px 0 0!important;
+  max-height:90dvh;overflow-y:auto;
+}
+.sheet,.modal{align-items:flex-end!important;justify-content:stretch!important}
+.sheet .panel,.modal .panel{padding:20px 18px calc(18px + env(safe-area-inset-bottom))!important}
+.done .panel{border-radius:20px!important;padding:26px 20px calc(20px + env(safe-area-inset-bottom))!important}
+.modal .list button{min-height:48px!important;font-size:15.5px!important}
+.modal .list button{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;
+  text-align:left;padding:12px 14px!important;height:auto!important;
+}
+.modal .list button>span:first-child{font-size:16px;font-weight:600;line-height:1.3}
+.modal .list button>span+span{font-size:12px!important;line-height:1.45;opacity:.62}
+.sheet .acts .btn,.modal .acts .btn{height:48px!important;font-size:15.5px!important}
+.toast{bottom:calc(88px + env(safe-area-inset-bottom))!important}
