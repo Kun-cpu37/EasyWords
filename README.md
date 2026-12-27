@@ -8,7 +8,7 @@
 
 不想自己打包的话，直接下现成的安装程序：
 
-**[⬇ 易背单词 1.4.1 安装包（Windows 10/11 x64）](https://github.com/Kun-cpu37/yibei-words/releases/latest)**
+**[⬇ 易背单词 1.4.1 安装包（Windows 10/11 x64）](https://github.com/Kun-cpu37/EasyWords/releases/latest)**
 
 双击安装，会自动创建桌面快捷方式。
 
