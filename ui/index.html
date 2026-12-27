@@ -264,6 +264,19 @@ input{font-family:inherit;font-size:15px}
   background:var(--blue);color:#fff;border-color:transparent;
   box-shadow:0 8px 18px -10px rgba(0,166,104,.85);
 }
+/* 一键连读 */
+.uplay,.wlall{
+  display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 13px;border-radius:15px;
+  border:.5px solid rgba(255,149,0,.42);background:rgba(255,149,0,.12);color:#B56300;
+  font-size:12.5px;font-weight:700;letter-spacing:.1px;white-space:nowrap;cursor:pointer;
+  transition:background .18s,color .18s,box-shadow .2s,transform .16s var(--spring);
+}
+.uplay{margin-left:auto;align-self:center;flex:none}
+.wlall{flex:none}
+.uplay:hover,.wlall:hover{background:rgba(255,149,0,.2);transform:translateY(-1px)}
+.uplay.on,.wlall.on{background:#FF9500;border-color:transparent;color:#fff;box-shadow:0 8px 18px -10px rgba(255,149,0,.9)}
+.uplay svg,.wlall svg{width:13px;height:13px;flex:none}
+.wcard.wl-on{box-shadow:0 0 0 2px rgba(255,149,0,.6),var(--shadow-md);background:rgba(255,149,0,.05)}
 .usec{scroll-margin-top:178px}
 
 .wordgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:12px}
@@ -662,6 +675,9 @@ html,body,#app,.main,.sidebar,.sheet .panel,.modal .panel,.wordsecs,#wordGrid,
 .kwh1{font:700 19px/1.2 var(--font,"Segoe UI",sans-serif);color:var(--label,#141416)}
 .kwh2{font:400 12.5px/1.2 var(--font,"Segoe UI",sans-serif);color:var(--label2,rgba(60,60,67,.62))}
 .kwcount{margin-left:auto;font:400 12.5px/1 var(--font,"Segoe UI",sans-serif);color:var(--label2,rgba(60,60,67,.62))}
+.kwdy{display:inline-flex;align-items:center;height:29px;padding:0 13px;border-radius:15px;background:rgba(254,44,85,.10);border:1px solid rgba(254,44,85,.26);color:#D81E4A;font:600 12.5px/1 var(--font,"Segoe UI",sans-serif);text-decoration:none;white-space:nowrap}
+.kwdy:hover{background:rgba(254,44,85,.16)}
+.kwplay{margin-left:auto;display:inline-flex;align-items:center;gap:5px;height:27px;padding:0 11px;border:1px solid rgba(255,149,0,.38);border-radius:14px;background:rgba(255,149,0,.10);color:#B35C00;font:600 12px/1 var(--font,"Segoe UI",sans-serif);cursor:pointer;white-space:nowrap}
 .kwwrap{display:block}
 .kwunit{display:flex;align-items:center;gap:10px;margin:20px 0 10px;font:600 11.5px/1 var(--font,"Segoe UI",sans-serif);letter-spacing:.09em;color:var(--label3,rgba(60,60,67,.36))}
 .kwunit:after{content:"";flex:1;height:1px;background:var(--hair,rgba(60,60,67,.09))}
@@ -675,6 +691,16 @@ html,body,#app,.main,.sidebar,.sheet .panel,.modal .panel,.wordsecs,#wordGrid,
 .kwcard p{margin:0;font:400 12.5px/1.4 var(--font,"Segoe UI",sans-serif);color:var(--label2,rgba(60,60,67,.62));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kwmeta{margin-top:11px;display:flex;align-items:center;gap:6px;font:400 11.5px/1 var(--font,"Segoe UI",sans-serif);color:var(--label3,rgba(60,60,67,.36))}
 .kwmeta .dot{width:3px;height:3px;border-radius:2px;background:currentColor;opacity:.5}
+/* 非八上：单元短文（文字版，点卡片展开） */
+.kwtxt{display:none;margin-top:12px;border-top:1px dashed var(--hair,rgba(60,60,67,.14));padding-top:6px}
+.kwcard.open .kwtxt{display:block}
+.kwcard.open h3{-webkit-line-clamp:unset;white-space:normal}
+.kwcard.open p{white-space:normal}
+.kwcard .kwtxt .kl{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--hair,rgba(60,60,67,.07))}
+.kwcard .kwtxt .kl:last-child{border-bottom:0}
+.kwcard .kwtxt .kl .no{flex:none;width:20px;font:500 11.5px/1.9 var(--font,"Segoe UI",sans-serif);color:var(--label3,rgba(60,60,67,.36))}
+.kwcard .kwtxt .kl .en{font:400 14px/1.7 var(--font,"Segoe UI",sans-serif);color:var(--label,#141416)}
+.kwcard .kwtxt .kl .cn{margin-top:2px;font:400 12.5px/1.6 var(--font,"Segoe UI",sans-serif);color:var(--label2,rgba(60,60,67,.62))}
 
 .kreader{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;background:linear-gradient(180deg,#F7F8FB 0%,#EEF1F6 100%)}
 .kreader.on{display:flex}
@@ -1046,6 +1072,7 @@ a{color:var(--blue)}
             <h4>键盘快捷键</h4>
             <div class="line"><span class="k">空格</span>显示释义</div>
             <div class="line"><span class="k">2</span>认识　<span class="k">1</span>不认识</div>
+            <div class="line"><span class="k">0</span>停止朗读</div>
             <div class="line"><span class="k">Esc</span>退出背单词</div>
           </div>
         </div>
@@ -1063,6 +1090,7 @@ a{color:var(--blue)}
           <button data-g="9">九上</button>
           <button data-g="91">九下</button>
         </div>
+        <button class="wlall" id="wlAll" data-label="全部朗读">全部朗读</button>
         <div class="search"><span data-ic="search"></span><input id="q" placeholder="搜单词、音标或中文释义" autocomplete="off" spellcheck="false"></div>
         <div class="count" id="wordCount">共 179 词 · 已收藏 0</div>
       </div>
@@ -1083,16 +1111,38 @@ a{color:var(--blue)}
     <!-- 句子 -->
     <section class="view" id="view-sent">
       <div class="wordbar">
-        <div class="pbarchips"><span>八年级 · 背诵册例句</span></div>
+        <div class="seg" id="sntSeg">
+          <button data-g="7" class="on">七上</button>
+          <button data-g="71">七下</button>
+          <button data-g="8">八上</button>
+          <button data-g="10">八下</button>
+          <button data-g="9">九上</button>
+          <button data-g="91">九下</button>
+        </div>
         <div class="search"><span data-ic="search"></span><input id="sq" placeholder="搜句子或中文意思" autocomplete="off" spellcheck="false"></div>
+        <a class="kwdy" id="snDy" target="_blank" href="https://www.douyin.com/search/%E4%BB%81%E7%88%B1%E7%A7%91%E6%99%AE%E7%89%88%E5%88%9D%E4%B8%AD%E8%8B%B1%E8%AF%AD%E8%AF%BE%E6%96%87%E8%B7%9F%E8%AF%BB">抖音跟读</a>
         <div class="count" id="snCount">共 0 句</div>
       </div>
+      <div class="unitchips" id="sntChips"></div>
       <div class="wordsecs" id="snGrid"></div>
     </section>
 
     <!-- 课文 -->
     <section class="view" id="view-kewen">
-      <div class="kwbar"><span class="kwh1">八上重点课文</span><span class="kwh2">仁爱科普版 · 点开就能听，可调 0.75×～2× 倍速</span><span class="kwcount" id="kwCount">共 12 篇</span></div>
+      <div class="kwbar">
+        <div class="seg" id="kwSeg">
+          <button data-g="7">七上</button>
+          <button data-g="71">七下</button>
+          <button data-g="8" class="on">八上</button>
+          <button data-g="10">八下</button>
+          <button data-g="9">九上</button>
+          <button data-g="91">九下</button>
+        </div>
+        <span class="kwh1" id="kwHead">八上重点课文</span>
+        <span class="kwh2" id="kwSubHead">真人录音 · 点开就能听，可调 0.75×～2× 倍速</span>
+        <a class="kwdy" id="kwDy" target="_blank" href="https://www.douyin.com/search/%E4%BB%81%E7%88%B1%E7%A7%91%E6%99%AE%E7%89%88%E5%88%9D%E4%B8%AD%E8%8B%B1%E8%AF%AD%E8%AF%BE%E6%96%87%E8%B7%9F%E8%AF%BB">抖音跟读</a>
+        <span class="kwcount" id="kwCount">共 12 篇</span>
+      </div>
       <div id="kwGrid" class="kwwrap"></div>
 
       <div class="kreader" id="kwReader">
@@ -4424,15 +4474,276 @@ Are they man-made satellites?|它们是人造卫星吗？
 Yes, they are.|是的。
 What do you know about the North Star?|你对北极星了解多少？
 It stays near the north and can help people find directions.|它靠近北方，能帮助人们辨别方向。`;
+/* ===== 六册单元例句（每个单元 6 句，按该单元词表与主题撰写） ===== */
+const SENTBKRAW = `@七上U1 Preparing
+Hello! My name is Li Hua. Nice to meet you.|你好！我叫李华。很高兴认识你。
+What is your name, please?|请问你叫什么名字？
+I am eleven years old and I am from Shanghai.|我十一岁，来自上海。
+This is my friend Lucy. She can dance very well.|这是我的朋友露西。她舞跳得很好。
+Everyone in my class is nice and friendly.|我们班的每个人都很友善。
+Let us be good friends and talk in English.|我们做好朋友，用英语交流吧。
+@七上U2 Preparing
+There are five people in my family.|我家有五口人。
+My grandfather and grandmother live with us.|我的爷爷奶奶和我们住在一起。
+My father is busy, but he plays basketball with me on Saturday afternoon.|我爸爸很忙，但周六下午他会和我打篮球。
+My mother often tells me to study hard at school.|我妈妈常叮嘱我在学校努力学习。
+Sometimes I watch a film with my family at noon.|有时我中午和家人一起看电影。
+Every member of my family loves sport and maths.|我家每个人都喜欢运动和数学。
+@七上U3 Preparing
+My school life is colourful.|我的校园生活多姿多彩。
+I have Chinese, maths, English, biology, geography and art every week.|我每周上语文、数学、英语、生物、地理和美术课。
+I usually take the bus, and I am never late for the first class.|我通常坐公交车，第一节课从不迟到。
+I seldom play ping-pong, but I can find time to read a web page.|我很少打乒乓球，但能找到时间看网页。
+My pencil, ruler and schoolbag are all in the classroom.|我的铅笔、尺子和书包都在教室里。
+Welcome to our city and to our school!|欢迎来到我们的城市和我们的学校！
+@七上U4 Preparing
+In spring it is warm and the sun is bright.|春天暖和，阳光明媚。
+Summer is hot, so we often swim outdoors.|夏天很热，所以我们常在户外游泳。
+It is cloudy and rainy today, so we stay indoors.|今天多云有雨，所以我们待在室内。
+In autumn I climb the mountain with my friends in my hometown.|秋天我和家乡的朋友去爬山。
+In winter it is cold, but I can ski and play with a yo-yo.|冬天很冷，但我能滑雪、玩悠悠球。
+We do a survey about the weather every week.|我们每周做一次天气调查。
+@七上U5 Preparing
+Nature is full of wonders: the sea, the desert, the rainforest, the waterfall and the grassland.|大自然充满奇观：大海、沙漠、雨林、瀑布和草原。
+The panda eats bamboo, and the bat flies at night.|熊猫吃竹子，蝙蝠在夜里飞。
+Wild animals need a safe place to rest and fresh water to drink.|野生动物需要安全的地方休息，需要干净的水喝。
+It is important to protect the highland and the world around us.|保护高原和我们周围的世界很重要。
+After a long walk, fire and a bowl of noodles make us warm.|走了很久之后，篝火和一碗面条让我们暖起来。
+Healthy food like dumplings is also part of our culture.|饺子这样健康的食物也是我们文化的一部分。
+@七上U6 Preparing
+We celebrate the Spring Festival with a big family dinner.|我们用一顿丰盛的家宴庆祝春节。
+We sweep the tomb on a day in April.|我们会在四月的一天去扫墓。
+At Christmas we put lights and paper on the tree and give presents.|圣诞节我们在树上挂彩灯和纸饰，还互送礼物。
+Confucius is a great teacher in Chinese traditional culture.|孔子是中国传统文化中的伟大老师。
+On October 1 we sing and dance in the square.|十月一日我们在广场唱歌跳舞。
+Look at the calendar: February and March are full of festivals.|看看日历：二月和三月节日很多。
+@七下U7 Preparing
+My mother is a smart shopper.|我妈妈是个精明的购物者。
+She goes to the mall, the market, the bookstore and the supermarket on Sunday.|周日她去商场、市场、书店和超市。
+She checks the size and the price carefully before she pays.|付款前她会仔细看尺码和价格。
+A special ad at the beginning of the group message helps her a lot.|群消息开头的一条特别广告帮了她大忙。
+Some bananas are cheap, but the bad ones are not good to buy.|有些香蕉很便宜，但坏的不适合买。
+We just stay at home and wait for the group to begin.|我们就待在家里，等着拼单开始。
+@七下U8 Preparing
+Our planet is in danger, and we must protect it.|我们的星球处于危险中，我们必须保护它。
+It is useful to wash outside and take a quick shower.|在外面洗漱、快速淋浴是很有用的做法。
+Riding a bike to school is a good suggestion for clean air.|骑车上学是保持空气清洁的好建议。
+Machines can search for information about dirty water.|机器能搜索关于污水的信息。
+We can provide a better home for the soil and for every living body.|我们能为土壤和每一个生命提供更好的家园。
+Too much plastic hurts the earth, so we should use less of it.|过多塑料伤害地球，所以我们应该少用。
+@七下U9 Preparing
+There is a bank, a gym, a hotel, a theatre and a museum in our city.|我们城市有银行、健身房、酒店、剧院和博物馆。
+Turn left at the road sign and walk along the street.|在路牌处左转，然后沿着街走。
+The new library was built at the centre of the city.|新图书馆建在市中心。
+People stand in a line and wait for the gift shop to open.|人们排着队等礼品店开门。
+We can hear the police and see the Italian restaurant soon.|我们很快就能听到警察的声音，看到那家意大利餐厅。
+Good service makes it easy to visit a new place.|好的服务让游览一个新地方变得容易。
+@七下U10 Preparing
+Yesterday I went to the hospital as a volunteer.|昨天我作为志愿者去了医院。
+We picked up the rubbish and hosted a small event.|我们捡了垃圾，还主办了一个小活动。
+On the website, the title of our work is Help Nearby.|网站上我们工作的标题是“帮助身边人”。
+Many elder ladies and nursing students came to help.|许多年长的女士和护理专业的学生来帮忙。
+Public space and transportation are better with more volunteers.|有更多志愿者，公共空间和交通都会更好。
+A meaningful day makes the whole city better.|有意义的一天让整座城市变得更好。
+@七下U11 Preparing
+Traffic rules are easy to forget, so we must respect them.|交通规则容易被忘记，所以我们必须遵守。
+A small mistake can cause a bad effect: someone may hurt himself at home.|小错误可能造成不良后果：有人可能在家受伤。
+Do not run in the swimming pool, and keep your housework tidy.|别在泳池里跑，把家务做整齐。
+When the room is in a mess, loud music makes people angry.|房间乱糟糟时，大声的音乐会让人恼火。
+I promise to be polite and to follow the warning on the board.|我保证有礼貌，并遵守告示上的警告。
+Good behavior on the subway keeps everyone safe.|地铁上的良好举止让每个人都安全。
+@七下U12 Preparing
+Our drama class begins with a newspaper and a cheer.|我们的戏剧课从读报和欢呼开始。
+We practice hard and shoot the ball into the hole.|我们努力练习，把球投进洞里。
+A taxi took me to the paper-cut show, and I became a teammate.|出租车把我送到剪纸展，我成了一名队员。
+My dream is to copy the chalk task well and support my class.|我的梦想是做好板书任务、支持我的班级。
+Trust and a hard-working heart help us reach our goal.|信任和一颗努力的心帮我们实现目标。
+After lunch we saw a rainbow across the face of the sky.|午饭后我们看见天边出现一道彩虹。
+@八上U1 Preparing
+A director, a postman, a builder, an artist, a guide and a pilot all work for us.|导演、邮递员、建筑工人、艺术家、导游和飞行员都在为我们工作。
+A zookeeper takes care of animals, and a dentist takes care of teeth.|饲养员照顾动物，牙医照顾牙齿。
+The blind man found his way with the help of a modern railway alarm.|那位盲人在现代铁路报警器的帮助下找到了路。
+To achieve your dream, you need knowledge and scientific design.|要实现梦想，你需要知识和科学的设计。
+A model on the shelf shows what a good reader can do.|架子上的模型展示了优秀读者能做什么。
+For this reason, research helps us make the future better.|因此，研究帮助我们让未来更好。
+@八上U2 Preparing
+Literature, calligraphy, the ballet and the teahouse are all part of our art world.|文学、书法、芭蕾和茶馆都属于我们的艺术世界。
+A musical instrument like the keyboard or the string type can keep a good beat.|键盘或弦乐这样的乐器能保持很好的节拍。
+Folk art uses scissors to make a shape with a special character.|民间艺术用剪刀剪出带有特别汉字的图形。
+Some paper art is put upside down as a symbol of good luck.|有些剪纸倒着贴，象征好运。
+A creative musician can operate the control desk in the stadium.|有创意的音乐家能在体育馆操作控制台。
+After the show, everyone feels relaxed and happy.|演出结束后，每个人都感到轻松愉快。
+@八上U3 Preparing
+If you have a cough, a fever, a sore throat or a toothache, go to see a doctor.|如果你咳嗽、发烧、嗓子疼或牙疼，就去看医生。
+My outgoing friend eats chocolate, cookies and ice cream too often.|我外向的朋友太常吃巧克力、饼干和冰淇淋。
+For lunch we have potato, corn, beef and cucumber.|午饭我们吃土豆、玉米、牛肉和黄瓜。
+A good method is to focus on the smell and taste of the sauce.|好方法是专注于酱汁的气味和味道。
+Sweet candy and biscuits are mostly not healthy.|糖果和饼干大多不健康。
+Serve more vegetables at dinner and you will feel better.|晚饭多上些蔬菜，你会感觉更好。
+@八上U4 Preparing
+Our vision and touch help us feel the soft and calm world.|视觉和触觉帮我们感受柔软平静的世界。
+Teenage life has a hard period, and the stage can make us nervous.|青少年时期有一段艰难时光，舞台会让我们紧张。
+Do not fool yourself, and do not regret what you have said.|别骗自己，也别后悔说过的话。
+My band got a ticket and we laughed happily.|我的乐队拿到了票，我们开心地笑了。
+A crazy fan may argue with others, but a surprised friend will gain more.|疯狂的粉丝可能和别人争吵，而惊讶的朋友会收获更多。
+Robots can review our work and manage a similar balance for us.|机器人能回顾我们的工作，为我们管理类似的平衡。
+@八上U5 Preparing
+A bird builds a nest on Mount Tai in the east of the province.|一只鸟在山东省东部的泰山上筑巢。
+The lotus in the lake is rich in cultural interest.|湖里的荷花富有文化意趣。
+On average, every visitor wants to see the old stone wall and the watchtower.|平均而言，每位游客都想看那道古老的石墙和瞭望塔。
+An emperor and his empress once lived in the old site.|一位皇帝和皇后曾住在这个旧址。
+A ceremony with tea shows the culture of our ancestors.|一场茶礼展现了我们祖先的文化。
+Beyond the mountain there are more amazing places to travel.|山的那边还有更多奇妙的地方可去旅行。
+@八上U6 Preparing
+Beyond our earth, the universe is full of stars, and a rocket can take us there.|在地球之外，宇宙布满星辰，火箭能把我们带上去。
+A satellite is an object that goes around a planet in the solar system.|卫星是绕太阳系中行星运行的天体。
+Scientists measure the diameter of an asteroid and study the belt between the inner and outer planets.|科学家测量小行星的直径，研究内外行星之间的小行星带。
+Although space is strange to us, it is common for people to dream of it.|虽然太空对我们很陌生，但人们梦想太空却很常见。
+A comet can rise in the sky and prove that our eyes are not playing tricks.|彗星会在天空升起，证明我们的眼睛没有看错。
+Born in a small town, he published a file about the stars.|他生在小镇，却发表了一份关于星星的文件。
+@八下U7 Preparing
+A good learner attends every class and takes notes in the age of the Internet.|好的学习者在网络时代认真上课、记笔记。
+My relative studied abroad and wrote me a letter to remind me.|我的亲戚在国外学习，写信提醒我。
+Do not be disappointed if you fail. Read aloud and join the discussion.|失败了别失望。大声朗读，参与讨论。
+A useful solution is to explain the topic to a friend.|一个有用的解决办法是向朋友讲解这个话题。
+Memorizing without understanding is not a serious way to learn.|不理解只背诵不是认真的学习方式。
+A deaf friend taught me to use my eyes and my hands.|一位失聪的朋友教会我用眼睛和双手。
+@八下U8 Preparing
+A coin, a euro, a pound and some cash are all money.|硬币、欧元、英镑和现金都是钱。
+A credit card helps a foreigner pay in a shop.|信用卡帮外国人在商店付款。
+This unit will inform you and entertain you at the same time.|这个单元会同时让你增长知识、获得乐趣。
+Do not waste paper, and keep a monthly budget.|别浪费纸张，做好每月预算。
+A magazine from the university gives basic advice about money.|大学的那本杂志给出了关于钱的基本建议。
+The total amount is small, so unnecessary things can wait.|总额不大，所以不必要的东西可以等等。
+@八下U9 Preparing
+An earthquake, a wildfire, a typhoon, a flood and a snowstorm are natural disasters.|地震、野火、台风、洪水、暴风雪都是自然灾害。
+Take an umbrella and stay away from deadly insects.|带上伞，远离致命的昆虫。
+A harmful disease can spread very fast, so keep your clothing warm and dry.|有害疾病传播很快，所以要让衣物保暖干燥。
+Look ahead: a global rainstorm is coming.|向前看：一场全球性的暴雨要来了。
+Cover your nose and mouth, and keep your force in the strong wind.|捂住口鼻，在强风中稳住身体。
+Terribly strong forces of nature teach us to be careful.|可怕的自然力量教我们要小心。
+@八下U10 Preparing
+I download a video, use online banking and open a social account.|我下载视频、使用网上银行、开通社交账号。
+Whatever you do online, a virus may weigh a ton of trouble.|不管在网上做什么，病毒都可能带来很多麻烦。
+A powerful desktop can run a proper program.|强劲的台式机能运行合适的程序。
+I am amazed by the latest product from the expert.|专家的最新产品让我惊叹。
+There is a possibility that some information will disappear.|有些信息有可能消失。
+Every citizen should judge the news carefully.|每个公民都应仔细判断新闻。
+@八下U11 Preparing
+Kung fu is fantastic, and a talented doctor uses a herbal pot.|功夫很了不起，有天赋的医生会用药罐。
+The lion dance is performed bravely, and the monitor can clarify every clue about it.|舞狮表演得很勇敢，班长能说明关于它的一切线索。
+If your knee hurts, pack it, boil some herbs and press it gently.|膝盖受伤就包扎、煮些草药、轻轻按压。
+Traditional treatment can be a good feature of our culture.|传统疗法可以是我们文化的一个好特色。
+A jacket and a suit may suit the local style overseas.|夹克和西装可能适合海外当地的风格。
+The characteristic of Chinese medicine is to help the whole body.|中医的特点在于调养整个身体。
+@八下U12 Preparing
+A wonderland, a fairy tale and a fable take us into a new world.|仙境、童话和寓言把我们带进一个新世界。
+A biography tells the life of a merchant in a snowy town.|传记讲述一位商人在雪城的一生。
+The hungry fox was punished, and perhaps he was dead in the end.|饥饿的狐狸受到惩罚，也许最后死了。
+A poet and a playwright wrote about honesty.|诗人和剧作家书写诚实。
+A slow single story can still show deep emotion.|一个节奏缓慢的单一故事也能表现深厚情感。
+Classical romance is romantic, but real life is different.|古典爱情故事很浪漫，但现实生活不同。
+@九上U1 Preparing
+In the era of city life, leisure and treatment are part of our day.|在城市生活的时代，休闲和治疗是我们日常的一部分。
+An achievement like a new apartment shows international improvement.|像新公寓这样的成果体现了国际化的进步。
+The narrow block near the rail is full of entertainment.|铁路旁那个狭窄的街区充满娱乐。
+Jazz music fills the neighborhood every evening.|爵士乐每晚充满这个街区。
+Probably everyone has a new leisure habit nowadays.|如今大概每个人都有新的休闲习惯。
+Awareness of a better life makes the city cleaner.|对更好生活的意识让城市更干净。
+@九上U2 Preparing
+Pollution is a big problem, and awareness of it is growing.|污染是个大问题，人们对它的意识在增强。
+Wastewater from a factory can make the river grey.|工厂的废水会把河水变灰。
+A loudspeaker makes noise, and noise has a negative effect on us.|扩音器制造噪音，而噪音对我们有负面影响。
+Put the waste bin in the right place and tick the green choices.|把垃圾桶放在合适的地方，勾选绿色选项。
+More carbon in the air makes the earth suffer.|空气中更多碳让地球受苦。
+Fabric packaging and greening work are part of the process.|布袋包装和绿化工作是这一过程的一部分。
+@九上U3 Preparing
+An inventor with a wooden lock and a fan changed our life.|一位造出木锁和风扇的发明家改变了我们的生活。
+The compass, gunpowder, printing and papermaking are great Chinese discoveries.|指南针、火药、印刷术和造纸术是中国的伟大发明。
+The wheel and jeans are inventions that changed the world.|轮子和牛仔裤是改变世界的发明。
+An imaginative child can daydream about a new discovery.|有想象力的孩子会对新发现做起白日梦。
+Besides the wheel, the nail is also a simple but useful invention.|除了轮子，钉子也是简单而有用的发明。
+A daydream today may become an invention tomorrow.|今天的白日梦可能成为明天的发明。
+@九上U4 Preparing
+A Russian and a German visited Neuschwanstein Castle together.|一位俄罗斯人和一位德国人一起参观了新天鹅堡。
+The matryoshka doll is a famous Russian gift.|套娃是著名的俄罗斯礼物。
+Can you spell the expression and underline the lyrics?|你能拼写这个表达，并给歌词画线吗？
+Please circle the word you do not know.|请把你不会的单词圈出来。
+Learning a language also means learning a culture.|学一门语言也意味着学一种文化。
+Travel helps us understand people from other countries.|旅行帮我们理解其他国家的人。
+@九上U5 Preparing
+Modern engineering works closely with navigation and GPS.|现代工程与导航和GPS紧密合作。
+We depend on technological progress every day.|我们每天都依赖技术进步。
+An electric car and a smart appointment system save time.|电动汽车和智能预约系统节省时间。
+At a glance, AI is already widespread in our life.|一眼就能看出，AI 在我们生活中已经很普遍。
+A dam can change the path of water, and a diversion keeps the city safe.|大坝能改变水的路径，分流让城市安全。
+Secondly, an underwater radio can send a surprise message.|其次，水下无线电能发出令人惊喜的信息。
+@九上U6 Preparing
+I admire the winner of the physics competition.|我敬佩物理竞赛的获胜者。
+He refused to give up, and he observed the iron machine closely.|他拒绝放弃，仔细观察那台铁机器。
+We recognise his behavior and refer to him as a good designer.|我们认可他的行为，称他为优秀设计师。
+Failure never stops an army of hard workers.|失败从不停住一支努力的劳动者大军。
+He helped people settle their doubts and lift them out of poverty.|他帮人们消除疑虑、摆脱贫困。
+A cleaner and a secretary both bring sunshine to the wounded.|清洁工和秘书都为受伤的人带来阳光。
+@九下U7 Preparing
+The International Olympic Committee has a duty to set a fair standard for every sport.|国际奥委会负责为每项运动制定公平的标准。
+The UN and the WHO work together to keep people healthy in every country.|联合国和世卫组织合作，守护各国人民的健康。
+UNESCO protects old buildings and helps children go back to school.|联合国教科文组织保护古建筑，也帮助孩子重返校园。
+A mascot and a fund can bring people together for a good cause.|吉祥物和基金能把人们聚在一起做有益的事。
+Penguins live far away, but the greenhouse effect and waste gas reach them too.|企鹅住得很远，但温室效应和废气同样影响它们。
+In an emergency, these organizations send help to the harbor and to every flight.|紧急时刻，这些组织会把援助送到港口和每一趟航班。
+@九下U8 词汇
+A taikonaut and an astronaut both work in outer space.|中国航天员和外国宇航员都在外太空工作。
+A spacesuit keeps the body safe, and a satellite sends pictures back.|宇航服保护身体，卫星把图像传回来。
+The space station is a home far above the earth.|空间站是远离地球的家。
+Many young people dream of flying into space one day.|许多年轻人梦想有一天飞入太空。
+Training for space is hard, but the view is worth it.|太空训练很艰苦，但看到的风景值得。
+Space science also makes our life on earth better.|太空科学也让我们的地球生活更好。
+@九下U9 词汇
+Our graduation yearbook is ready for the whole class.|我们的毕业纪念册为全班准备好了。
+Beijing is the capital, and we visited the mausoleum on the way.|北京是首都，我们顺路参观了陵墓。
+It is time to reshape our plans for the future.|是时候重塑我们对未来的计划了。
+Overall, three years have changed us a lot.|总的来说，三年改变了我们很多。
+We took photos and wrote messages to each other.|我们拍照，还互相写下留言。
+Graduation is not the end but a new start.|毕业不是终点，而是新的开始。
+`;
+const SENTBK = {};
+const GBOOK = {'七上':7,'七下':71,'八上':8,'八下':10,'九上':9,'九下':91};
+(function(){
+  let curUnit = '';
+  SENTBKRAW.trim().split('\n').forEach(function(line){
+    const t = line.trim();
+    if(!t) return;
+    if(t.charAt(0) === '@'){ curUnit = t.slice(1).trim(); return; }
+    const g = GBOOK[String(curUnit).slice(0,2)];
+    if(!g) return;
+    const p = t.split('|');
+    if(p.length < 2) return;
+    const arr = SENTBK[g] || (SENTBK[g] = []);
+    let grp = arr[arr.length-1];
+    if(!grp || grp.unit !== curUnit){ grp = {unit:curUnit, g:g, s:[]}; arr.push(grp); }
+    grp.s.push([p[0].trim(), (p[1]||'').trim()]);
+  });
+})();
 const SENTS = [];
 (function(){
+  [7,71,8,10,9,91].forEach(function(g){
+    (SENTBK[g] || []).forEach(function(grp){
+      grp.s.forEach(function(p){
+        const id = 'sk' + g + '_' + SENTS.length;
+        const o = {id:id, kind:'sn', grade:g, ord:SENTS.length, u:0, word:p[0], def:p[1], ph:'', pg:'', unit:grp.unit, from:'unit'};
+        SENTS.push(o); BYID[id] = o;
+      });
+    });
+  });
+  /* 八上背诵册例句：保留原 id（sn+序号），老进度与收藏不丢 */
   SENTRAW.trim().split('\n').forEach(function(line, i){
     const t3 = line.trim();
     if(!t3) return;
     const p = t3.split('|');
     if(p.length < 2) return;
     const o = {id:'sn'+(i+1), kind:'sn', grade:8, ord:SENTS.length, u:7,
-      word:p[0].trim(), def:p[1].trim(), ph:'', pg:'', unit:'背诵册例句'};
+      word:p[0].trim(), def:p[1].trim(), ph:'', pg:'', unit:'背诵册例句', from:'book'};
     SENTS.push(o); BYID[o.id] = o;
   });
 })();
@@ -4525,6 +4836,93 @@ function speak(text, force){
   ybSysTTS(text);
 }
 
+/* ====================== 单词表一键连读 ====================== */
+var WL = {list:[], i:0, on:false, audio:null, timer:null, hl:null, btn:null};
+function wlAudioId(word){
+  var m = window.__YB_AUDIO || {}, w = String(word||''), n = ybNorm(w);
+  return m[w] || m[n] || m[w.toLowerCase()] || m[n.toLowerCase()] || m[w.replace(/\.$/,'')] || '';
+}
+function wlPaint(){
+  var num = WL.i + 1, tot = WL.list.length;
+  var all = document.getElementById('wlAll');
+  if(all){
+    var lab = all.getAttribute('data-label') || '全部朗读';
+    if(WL.on && WL.btn === all){ all.classList.add('on'); all.innerHTML = ico('speaker',13) + '<span>朗读中 ' + num + '/' + tot + '</span>'; }
+    else { all.classList.remove('on'); all.innerHTML = ico('speaker',13) + '<span>' + lab + '</span>'; }
+  }
+  document.querySelectorAll('.uplay').forEach(function(b){
+    var t = b.getAttribute('data-label') || '读本单元';
+    if(WL.on && WL.btn === b){ b.classList.add('on'); b.innerHTML = ico('speaker',13) + '朗读中 ' + num + '/' + tot; }
+    else { b.classList.remove('on'); b.innerHTML = ico('speaker',13) + t; }
+  });
+}
+function wlMark(id){
+  if(WL.hl){ WL.hl.classList.remove('wl-on'); WL.hl = null; }
+  if(!id) return;
+  var el = document.querySelector('.wcard[data-id="' + id + '"]');
+  if(el){
+    el.classList.add('wl-on'); WL.hl = el;
+    try{ el.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ try{ el.scrollIntoView(); }catch(_e){} }
+  }
+}
+function wlStop(msg){
+  WL.on = false;
+  if(WL.timer){ clearTimeout(WL.timer); WL.timer = null; }
+  if(WL.audio){ try{ WL.audio.onended = null; WL.audio.onerror = null; WL.audio.pause(); }catch(e){} WL.audio = null; }
+  wlMark(null);
+  WL.list = []; WL.i = 0; WL.btn = null;
+  wlPaint();
+  if(msg) toast(msg);
+}
+function wlStart(list, btn){
+  wlStop();
+  var arr = (list || []).filter(function(w){ return w && w.word; });
+  if(!arr.length){ toast('这个范围没有可朗读的单词'); return; }
+  var has = arr.filter(function(w){ return !!wlAudioId(w.word); }).length;
+  WL.list = arr; WL.i = 0; WL.on = true; WL.btn = btn || null;
+  wlPaint();
+  if(!has){ wlStop('这些词暂无录音文件'); return; }
+  if(has < arr.length){ toast('共 ' + arr.length + ' 词，其中 ' + (arr.length - has) + ' 词暂无录音，自动跳过'); }
+  wlStep();
+}
+function wlStep(){
+  if(!WL.on) return;
+  if(WL.i >= WL.list.length){ var n = WL.list.length; wlStop('读完了，共 ' + n + ' 词'); return; }
+  var w = WL.list[WL.i];
+  wlPaint();
+  wlMark(w.id);
+  var id = wlAudioId(w.word);
+  if(!id){ WL.i++; WL.timer = setTimeout(wlStep, 60); return; }
+  try{
+    var a = new Audio('audio/' + id + '.mp3');
+    WL.audio = a;
+    a.onended = function(){ if(!WL.on) return; WL.i++; WL.timer = setTimeout(wlStep, 380); };
+    a.onerror = function(){ if(!WL.on) return; WL.i++; WL.timer = setTimeout(wlStep, 60); };
+    var pr = a.play();
+    if(pr && pr.catch){ pr.catch(function(){ if(!WL.on) return; WL.i++; WL.timer = setTimeout(wlStep, 60); }); }
+  }catch(e){ WL.i++; WL.timer = setTimeout(wlStep, 60); }
+}
+
+/* 全局停止朗读：单词卡读音 / 一键连读 / 课文音频 / 系统发音，全部停掉 */
+function stopAllAudio(){
+  var hit = false;
+  try{ if(typeof WL !== 'undefined' && WL.on){ wlStop(); hit = true; } }catch(e){}
+  try{
+    if(window.__ybAudio && !window.__ybAudio.paused){ window.__ybAudio.pause(); window.__ybAudio.currentTime = 0; hit = true; }
+  }catch(e){}
+  try{
+    if(typeof kwAudio !== 'undefined' && kwAudio && !kwAudio.paused){
+      kwAudio.pause(); kwPlaying = false; if(typeof kwPaintPlay === 'function') kwPaintPlay(); hit = true;
+    }
+  }catch(e){}
+  try{ if(window.speechSynthesis){ window.speechSynthesis.cancel(); } }catch(e){}
+  try{
+    if(window.__ybKwAudio && !window.__ybKwAudio.paused){ window.__ybKwAudio.pause(); window.__ybKwAudio.currentTime = 0; hit = true; }
+  }catch(e){}
+  if(hit) toast('已停止朗读');
+  return hit;
+}
+
 /* ====================== 收藏 ====================== */
 function toggleFav(id){
   const i = S.fav.indexOf(id);
@@ -4586,6 +4984,7 @@ function renderTools(){
   };
 }
 function go(p){
+  if(typeof WL !== 'undefined' && WL.on && p !== 'words') wlStop();
   PAGE = p;
   document.querySelectorAll('#nav button').forEach(function(b){ b.classList.toggle('on', b.dataset.nav===p); });
   document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('on', v.id==='view-'+p); });
@@ -4678,6 +5077,7 @@ function renderHome(){
 let Q = '';
 function gradeWords(g){ return BYGRADE[g]; }
 function renderWords(){
+  if(typeof WL !== 'undefined' && WL.on) wlStop();
   const g = S.grade;
   document.querySelectorAll('#seg button').forEach(function(b){ b.classList.toggle('on', +b.dataset.g===g); });
   const q = Q.trim().toLowerCase();
@@ -4689,14 +5089,15 @@ function renderWords(){
   arr.forEach(function(w){
     const p = unitMeta(w.unit);
     let u = units[units.length-1];
-    if(!u || u.key !== p.unit){ u = {key:p.unit, title:unitTitle(w.unit), n:0, blocks:[]}; units.push(u); }
-    u.n++;
+    if(!u || u.key !== p.unit){ u = {key:p.unit, title:unitTitle(w.unit), n:0, blocks:[], words:[]}; units.push(u); }
+    u.n++; u.words.push(w);
     let b = u.blocks[u.blocks.length-1];
     if(!b || b.name !== p.block){ b = {name:p.block, words:[]}; u.blocks.push(b); }
     b.words.push(w);
   });
-  $('wordGrid').innerHTML = units.map(function(u){
-    return '<section class="usec"><div class="uhead"><b>' + u.title + '</b><span>' + u.n + ' 词</span></div>'
+  $('wordGrid').innerHTML = units.map(function(u, ui){
+    return '<section class="usec"><div class="uhead"><b>' + u.title + '</b><span>' + u.n + ' 词</span>'
+      + '<button class="uplay" data-wl="' + ui + '" data-label="读本单元">' + ico('speaker',13) + '读本单元</button></div>'
       + u.blocks.map(function(b){
           return '<div class="ublock">' + (b.name ? '<div class="ubh">' + b.name + '</div>' : '')
             + '<div class="wordgrid">' + b.words.map(function(w){ return cardHTML(w); }).join('') + '</div></div>';
@@ -4708,6 +5109,26 @@ function renderWords(){
     + (_dn ? ' · 其中 ' + _dn + ' 词前面册已学（不重复背）' : '');
   renderUnitChips(units);
   bindCards($('wordGrid'));
+  /* 一键连读：单元内按钮 + 顶部全部 */
+  const allBtn = $('wlAll');
+  if(allBtn){
+    allBtn.setAttribute('data-label', '全部朗读 · ' + arr.length + ' 词');
+    allBtn.innerHTML = ico('speaker',13) + '<span>全部朗读 · ' + arr.length + ' 词</span>';
+    if(WL.on && WL.btn === allBtn){ allBtn.classList.add('on'); allBtn.innerHTML = ico('speaker',13) + '<span>朗读中 ' + (WL.i+1) + '/' + WL.list.length + '</span>'; }
+    allBtn.onclick = function(ev){
+      ev.stopPropagation();
+      if(WL.on && WL.btn === allBtn){ wlStop('已停止'); return; }
+      wlStart(arr.slice(), allBtn);
+    };
+  }
+  $('wordGrid').querySelectorAll('.uplay').forEach(function(b){
+    b.onclick = function(ev){
+      ev.stopPropagation();
+      if(WL.on && WL.btn === b){ wlStop('已停止'); return; }
+      const u = units[+b.dataset.wl];
+      wlStart(u ? u.words.slice() : [], b);
+    };
+  });
 }
 function renderUnitChips(units){
   const box = $('unitChips');
@@ -4728,7 +5149,18 @@ function renderUnitChips(units){
     };
   });
 }
-const UTITLE = {8:{U1:'My Dream Job', U2:'The World of Art', U3:'Sound Body, Sound Mind', U4:'Changing and Growing', U5:'Amazing Places', U6:'Earth and Beyond', U7:'背诵册补充短语'}};
+const UTITLE = {
+  7:{U1:"Let's Be Friends!", U2:'Meet My Family!', U3:'Our Colorful School Life', U4:'Fun in the Sun!', U5:'Love Mother Nature!', U6:'Celebrating the Big Days'},
+  71:{U7:'Being a Smart Shopper', U8:'Our Blue Planet', U9:'From Here to There', U10:'Lending a Helping Hand', U11:'Rules Matter!', U12:'Better Together'},
+  8:{U1:'My Dream Job', U2:'The World of Art', U3:'Sound Body, Sound Mind', U4:'Changing and Growing', U5:'Amazing Places', U6:'Earth and Beyond', U7:'背诵册补充短语'},
+  10:{U7:'Be a Better Learner', U8:'Every Coin Counts!', U9:'Forces of Nature', U10:'World in the Cloud', U11:'Fantastic Chinese Culture', U12:'The Treasure of Books'},
+  9:{U1:'The Changing World', U2:'Greener Planet, Better Home', U3:'Great Ideas', U4:'A World of Words', U5:'Path to a Better World', U6:'From Nobody to Somebody'},
+  91:{U7:'Moments That Shape the World', U8:'Into Space', U9:'Looking Back, Moving On'}
+};
+function douyinURL(g){
+  const q = {7:'仁爱科普版七年级上册英语课文跟读', 71:'仁爱科普版七年级下册英语课文跟读', 8:'仁爱科普版八年级上册英语课文跟读', 10:'仁爱科普版八年级下册英语课文跟读', 9:'仁爱科普版九年级上册英语课文跟读', 91:'仁爱科普版九年级下册英语课文跟读'}[g] || '仁爱科普版初中英语课文跟读';
+  return 'https://www.douyin.com/search/' + encodeURIComponent(q);
+}
 function unitMeta(u){
   const m = String(u||'').match(/^([^U]*?)(U\d+)\s*(.*)$/);
   return m ? {book:m[1], unit:m[2], block:(m[3]||'').trim()} : {book:'', unit:String(u||''), block:''};
@@ -4802,6 +5234,7 @@ document.addEventListener('click', function(e){
 
 /* ====================== 句子页 ====================== */
 let SQ = '';
+let SU = 'all';
 const SN_SHOWN = {}, SN_EN = {};
 function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function snKnownCount(){
@@ -4809,17 +5242,75 @@ function snKnownCount(){
   SENTS.forEach(function(x){ if((S.sentSeen||{})[x.id] === 'k') n++; });
   return n;
 }
+function sentUnitList(g){
+  const arr = (SENTBK[g] || []).map(function(grp){ return grp.unit; });
+  if(g === 8) arr.push('背诵册例句');
+  return arr;
+}
+function sentUnitLabel(u){
+  if(u === 'all') return '全部单元';
+  if(u === '背诵册例句') return '背诵册';
+  const p = unitMeta(u);
+  return p.unit || u;
+}
+function sentGroupTitle(key){
+  if(key === '背诵册例句') return '八上 · 背诵册例句';
+  const p = unitMeta(key);
+  const map = UTITLE[(S.sentg || 8)] || {};
+  return (p.unit || '单元') + (map[p.unit] ? ' · ' + map[p.unit] : '');
+}
+function renderSntChips(g){
+  const box = $('sntChips');
+  if(!box) return;
+  const list = ['all'].concat(sentUnitList(g));
+  box.innerHTML = list.map(function(u){
+    return '<button data-su="' + u + '"' + (u === SU ? ' class="on"' : '') + '>' + sentUnitLabel(u) + '</button>';
+  }).join('');
+  box.querySelectorAll('button').forEach(function(b){
+    b.onclick = function(e){
+      e.stopPropagation();
+      SU = b.getAttribute('data-su');
+      renderSent(); bindSentStars($('snGrid'));
+    };
+  });
+}
 function renderSent(){
+  const g = S.sentg || 8;
+  document.querySelectorAll('#sntSeg button').forEach(function(b){
+    b.classList.toggle('on', +b.dataset.g === g);
+    b.onclick = function(e){
+      e.stopPropagation();
+      S.sentg = +b.dataset.g; SU = 'all'; save();
+      renderSent(); bindSentStars($('snGrid'));
+    };
+  });
+  if(SU !== 'all' && sentUnitList(g).indexOf(SU) < 0) SU = 'all';
+  renderSntChips(g);
+  var _sdy = $('snDy'); if(_sdy) _sdy.href = douyinURL(g);
   const q = SQ.trim().toLowerCase();
   const arr = SENTS.filter(function(x){
+    if(x.grade !== g) return false;
+    if(SU !== 'all' && x.unit !== SU) return false;
     if(!q) return true;
     return x.word.toLowerCase().indexOf(q) >= 0 || x.def.toLowerCase().indexOf(q) >= 0;
   });
+  const groups = [];
+  arr.forEach(function(x){
+    const key = (x.from === 'book') ? '背诵册例句' : x.unit;
+    let gp = groups[groups.length-1];
+    if(!gp || gp.key !== key){ gp = {key:key, items:[]}; groups.push(gp); }
+    gp.items.push(x);
+  });
   $('snGrid').innerHTML = arr.length
-    ? ('<section class="usec"><div class="uhead"><b>背诵册例句</b><span>' + arr.length + ' 句</span></div><div class="phgrid">'
-        + arr.map(scardHTML).join('') + '</div></section>')
-    : '<div class="empty-min">没搜到匹配的句子</div>';
+    ? groups.map(function(gp){
+        return '<section class="usec"><div class="uhead"><b>' + esc(sentGroupTitle(gp.key)) + '</b><span>' + gp.items.length + ' 句</span></div>'
+          + '<div class="phgrid">' + gp.items.map(scardHTML).join('') + '</div></section>';
+      }).join('')
+    : '<div class="empty-min">' + (q ? '没搜到匹配的句子' : '这一册这个单元还没有例句，换一册看看') + '</div>';
   $('snCount').textContent = '共 ' + arr.length + ' 句 · 已掌握 ' + snKnownCount() + ' / ' + SENTS.length;
+  if(PAGE === 'sent'){
+    $('pageSub').textContent = '仁爱科普版（2024）' + (GNAME[g] || '') + ' · ' + SENTS.filter(function(x){ return x.grade === g; }).length + ' 句 · 点句子即朗读';
+  }
 }
 function scardHTML(x){
   const st = (S.sentSeen || {})[x.id];
@@ -4837,7 +5328,15 @@ function scardHTML(x){
     + (cnMask ? '<button data-scn="' + x.id + '" style="border:0;padding:6px 11px;border-radius:9px;background:rgba(0,122,255,.12);color:#0a7cff;font-size:12.5px;cursor:pointer">显示中文</button>' : '')
     + '<button data-star="' + x.id + '" style="border:0;padding:6px 11px;border-radius:9px;background:' + (fav ? 'rgba(255,159,10,.16);color:#c76a00' : 'rgba(120,120,128,.12);color:#5b5b60') + ';font-size:12.5px;cursor:pointer">' + (fav ? '已收藏' : '收藏') + '</button>'
     + '</div>'
-    + '<div class="pmeta">背诵册例句' + (st ? (st === 'k' ? ' · 已掌握' : ' · 待复习') : '') + '</div></div>';
+    + '<div class="pmeta">' + esc(sentGroupTitle((x.from === 'book') ? '背诵册例句' : x.unit)) + (st ? (st === 'k' ? ' · 已掌握' : ' · 待复习') : '') + '</div></div>';
+}
+function speakSentence(x){
+  try{
+    if(window.__ybAudio){ try{ window.__ybAudio.pause(); }catch(e){} }
+    window.__ybAudio = new Audio('audio_sent/' + x.id + '.mp3');
+    var pr = window.__ybAudio.play();
+    if(pr && pr.catch){ pr.catch(function(){ toast('这句还没有录音文件，可点「抖音跟读」听真人朗读'); }); }
+  }catch(e){ toast('这句还没有录音文件'); }
 }
 function markSentUnknown(x){
   const first = (S.sentSeen || {})[x.id] !== 'n';
@@ -4864,7 +5363,7 @@ document.addEventListener('click', function(e){
   if(el.hasAttribute('data-sen')){
     SN_EN[id] = true; renderSent(); bindSentStars($('snGrid')); markSentUnknown(x); return;
   }
-  speak(x.word, true);
+  speakSentence(x);
 });
 
 /* ====================== 收藏 ====================== */
@@ -4922,8 +5421,14 @@ function bookDir(from, to){
 }
 function setGrade(g){
   const dir = bookDir(S.grade, g);
-  S.grade = g; save();
+  S.grade = g;
+  /* 词书切到哪一册，句子页和课文页也跟着切到同一册 */
+  S.sentg = g; S.kwg = g;
+  if(typeof SU !== 'undefined') SU = 'all';
+  save();
   renderHome(); if(PAGE==='words') renderWords(); if(PAGE==='me') renderMe();
+  if(PAGE==='sent'){ renderSent(); bindSentStars($('snGrid')); }
+  if(PAGE==='kewen'){ kwClose(); renderKw(); }
   closeModal();
   if(dir){
     slideSwap(document.querySelector('#view-home .hcol'), dir);
@@ -5637,6 +6142,12 @@ $('modal').onclick = function(e){ if(e.target === this) closeModal(); };
 document.addEventListener('keydown', function(e){
   if($('modal').classList.contains('on')){ if(e.key==='Escape') closeModal(); return; }
   if($('sheet').classList.contains('on')){ if(e.key==='Escape') $('sheet').classList.remove('on'); return; }
+  /* 0 键：正在播放音频时按 0 立即停止（单词读音 / 一键连读 / 课文音频 / 系统发音都停） */
+  if(e.key === '0' || e.key === 'Numpad0'){
+    const _tg = e.target;
+    if(_tg && (_tg.tagName === 'INPUT' || _tg.tagName === 'TEXTAREA')) return;
+    if(stopAllAudio()){ e.preventDefault(); return; }
+  }
   if($('study').classList.contains('on')){
     const tgt = e.target;
     if(tgt && (tgt.tagName === 'INPUT' || tgt.tagName === 'TEXTAREA')){
@@ -5662,6 +6173,8 @@ document.addEventListener('keydown', function(e){
 
 /* ====================== 启动 ====================== */
 ensureToday();
+if(!S.sentg) S.sentg = S.grade;
+if(!S.kwg) S.kwg = S.grade;
 if(!S.recent) S.recent = [];
 renderHome();
 updateTotals();
@@ -5689,26 +6202,79 @@ function kwT(sec){
   var m = Math.floor(sec / 60), s = sec % 60;
   return m + ':' + (s < 10 ? '0' : '') + s;
 }
+function playKwAudio(id){
+  try{
+    if(typeof kwAudio !== 'undefined' && kwAudio){ try{ kwAudio.pause(); }catch(e){} }
+    if(window.__ybKwAudio){ try{ window.__ybKwAudio.pause(); }catch(e){} }
+    window.__ybKwAudio = new Audio('audio_kw/' + id + '.mp3');
+    var pr = window.__ybKwAudio.play();
+    if(pr && pr.catch){ pr.catch(function(){ toast('这一单元还没有录音文件，点右上「抖音跟读」听真人朗读'); }); }
+  }catch(e){ toast('这一单元还没有录音文件'); }
+}
+function kwBook(){ return S.kwg || 8; }
+function kwPassages(g){
+  return (SENTBK[g] || []).map(function(grp, i){
+    return {id:'kt' + g + '_' + i, g:g, unit:grp.unit, s:grp.s};
+  });
+}
 function renderKw(){
   var host = kw$('kwGrid');
   if(!host) return;
-  var html = '';
-  for(var u = 1; u <= 6; u++){
-    html += '<div class="kwunit">Unit ' + u + '</div><div class="kwgrid">';
-    KW.forEach(function(p, k){
-      if(p.u !== u) return;
-      var sec = Math.round(p.dur);
-      var len = sec >= 60 ? (Math.floor(sec / 60) + ' 分 ' + (sec % 60) + ' 秒') : (sec + ' 秒');
-      html += '<div class="kwcard" data-kw="' + k + '">'
-        + '<span class="kwtag' + (p.kind === 'theme' ? '' : ' w') + '">' + (p.kind === 'theme' ? '主题阅读' : '读写范文') + '</span>'
-        + '<h3>' + p.title + '</h3><p>' + p.titleCn + '</p>'
-        + '<div class="kwmeta"><span>' + p.s.length + ' 句</span><span class="dot"></span><span>' + len + '</span></div></div>';
-    });
-    html += '</div>';
+  var g = kwBook();
+  document.querySelectorAll('#kwSeg button').forEach(function(b){
+    b.classList.toggle('on', +b.dataset.g === g);
+    b.onclick = function(e){
+      e.stopPropagation();
+      S.kwg = +b.dataset.g; save();
+      kwClose(); renderKw();
+    };
+  });
+  var head = kw$('kwHead'), sub = kw$('kwSubHead'), c = kw$('kwCount');
+  var _dy = kw$('kwDy'); if(_dy) _dy.href = douyinURL(g);
+  var gnameFull = GNAME[g] || '';
+  if(PAGE === 'kewen'){
+    $('pageSub').textContent = '仁爱科普版（2024）' + gnameFull + (g === 8 ? ' · 12 篇重点课文，可听可跟读' : ' · ' + kwPassages(g).length + ' 篇单元短文（文字版）');
   }
-  host.innerHTML = html;
-  var c = kw$('kwCount');
-  if(c) c.textContent = '共 ' + KW.length + ' 篇';
+  if(g === 8){
+    if(head) head.textContent = '八上重点课文';
+    if(sub) sub.textContent = '真人录音 · 点开就能听，可调 0.75×～2× 倍速';
+    if(c) c.textContent = '共 ' + KW.length + ' 篇';
+    var html = '';
+    for(var u = 1; u <= 6; u++){
+      html += '<div class="kwunit">Unit ' + u + '</div><div class="kwgrid">';
+      KW.forEach(function(p, k){
+        if(p.u !== u) return;
+        var sec = Math.round(p.dur);
+        var len = sec >= 60 ? (Math.floor(sec / 60) + ' 分 ' + (sec % 60) + ' 秒') : (sec + ' 秒');
+        html += '<div class="kwcard" data-kw="' + k + '">'
+          + '<span class="kwtag' + (p.kind === 'theme' ? '' : ' w') + '">' + (p.kind === 'theme' ? '主题阅读' : '读写范文') + '</span>'
+          + '<h3>' + p.title + '</h3><p>' + p.titleCn + '</p>'
+          + '<div class="kwmeta"><span>' + p.s.length + ' 句</span><span class="dot"></span><span>' + len + '</span></div></div>';
+      });
+      html += '</div>';
+    }
+    host.innerHTML = html;
+    return;
+  }
+  var list = kwPassages(g), map = UTITLE[g] || {};
+  var gname = {7:'七上', 71:'七下', 10:'八下', 9:'九上', 91:'九下'}[g] || '';
+  if(head) head.textContent = gname + '单元短文';
+  if(sub) sub.textContent = '文字版（本册暂无真人录音）· 点卡片展开中英对照';
+  if(c) c.textContent = '共 ' + list.length + ' 篇';
+  var box = '';
+  list.forEach(function(p, i){
+    var meta = unitMeta(p.unit);
+    var title = (meta.unit || '单元') + (map[meta.unit] ? ' · ' + map[meta.unit] : '');
+    box += '<div class="kwcard" data-kwt="' + i + '">'
+      + '<span class="kwtag w">单元短文</span>'
+      + '<h3>' + title + '</h3><p>共 ' + p.s.length + ' 句 · 点一下展开</p>'
+      + '<div class="kwmeta"><span>' + p.s.length + ' 句</span><span class="dot"></span><span>文字版</span>'
+      + '<button class="kwplay" data-kwa="' + (p.g + 'U' + (meta.unit || '').replace('U','')) + '">' + ico('speaker',12) + '朗读</button></div>'
+      + '<div class="kwtxt">' + p.s.map(function(s, k){
+          return '<div class="kl" data-i="' + k + '"><span class="no">' + (k + 1) + '</span><div><div class="en">' + s[0] + '</div><div class="cn">' + (s[1] || '') + '</div></div></div>';
+        }).join('') + '</div></div>';
+  });
+  host.innerHTML = '<div class="kwgrid">' + box + '</div>';
 }
 function kwSpeedUI(){
   var box = kw$('kwSpeed');
@@ -5822,7 +6388,14 @@ function kwToggle(){
   if(grid){
     grid.addEventListener('click', function(e){
       var card = e.target.closest ? e.target.closest('.kwcard') : null;
-      if(card) kwOpen(+card.dataset.kw);
+      if(!card) return;
+      var pl = e.target.closest ? e.target.closest('[data-kwa]') : null;
+      if(pl){ e.stopPropagation(); playKwAudio(pl.getAttribute('data-kwa')); return; }
+      if(card.hasAttribute('data-kwt')){
+        card.classList.toggle('open');
+        return;
+      }
+      kwOpen(+card.dataset.kw);
     });
   }
   var rd = kw$('kwReader');

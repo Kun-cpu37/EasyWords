@@ -1,6 +1,6 @@
 {
-  "name": "easywords",
-  "version": "1.4.1",
+  "name": "yibei-words",
+  "version": "1.4.3",
   "productName": "易背单词",
   "description": "易背单词 - 仁爱版初中英语单词记忆工具",
   "main": "src/main.js",
@@ -50,7 +50,8 @@
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
       "installerHeaderIcon": "build/icon.ico"
-    }
+    },
+    "electronDist": "C:\\Users\\Administrator\\Doubao\\chats\\2026-12-05\\electron-dist"
   }
 }
 
