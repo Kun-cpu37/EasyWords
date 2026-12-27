@@ -4,6 +4,14 @@
 
 ![platform](https://img.shields.io/badge/platform-Windows%2010%2F11-blue) ![electron](https://img.shields.io/badge/Electron-45-47848F) ![license](https://img.shields.io/badge/license-MIT-green)
 
+## 下载安装
+
+不想自己打包的话，直接下现成的安装程序：
+
+**[⬇ 易背单词 1.4.1 安装包（Windows 10/11 x64）](https://github.com/Kun-cpu37/yibei-words/releases/latest)**
+
+双击安装，会自动创建桌面快捷方式。
+
 ## 功能
 
 - **六册词书**：七上 / 七下 / 八上 / 八下 / 九上 / 九下，单词表、短语表、句子、课文、收藏本分页管理
